@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.esfot.instituto.controladores.LoginController" prefWidth="900" prefHeight="600" style="-fx-background-color: #eef2f7;">
+<center><VBox alignment="CENTER" spacing="16" maxWidth="360" style="-fx-background-color: white; -fx-padding: 36; -fx-background-radius: 14;"><Label text="INSTITUTO ESFOT" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #17365d;"/><Label text="Sistema académico"/><TextField fx:id="txtUsuario" promptText="Usuario"/><PasswordField fx:id="txtContrasena" promptText="Contraseña" onAction="#ingresar"/><HBox spacing="10"><Button text="Ingresar" onAction="#ingresar" maxWidth="Infinity" HBox.hgrow="ALWAYS"/><Button text="Limpiar" onAction="#limpiar"/></HBox><Label fx:id="lblMensaje" style="-fx-text-fill: #b42318;"/></VBox></center></BorderPane>

@@ -1,0 +1,11 @@
+package ec.edu.esfot.instituto.controladores;
+
+import ec.edu.esfot.instituto.dao.*;import ec.edu.esfot.instituto.modelos.*;import javafx.collections.FXCollections;import javafx.fxml.FXML;import javafx.scene.control.*;import java.sql.SQLException;
+
+public class RegistrarNotaController extends BaseController {
+    @FXML private ComboBox<Estudiante> cmbEstudiante; @FXML private ComboBox<Asignatura> cmbAsignatura; @FXML private TextField txtCalificacion; @FXML private Label lblResultado;
+    @FXML private void initialize(){if(!esProfesor(MenuProfesorController.usuarioActual)){navegar("login-view.fxml","Inicio de sesión");return;}try{cmbEstudiante.setItems(FXCollections.observableArrayList(new EstudianteDAO().consultarTodos()));cmbAsignatura.setItems(FXCollections.observableArrayList(new AsignaturaDAO().consultarTodas()));}catch(SQLException e){lblResultado.setText("No se pudieron cargar los datos.");}}
+    @FXML private void guardar(){try{if(cmbEstudiante.getValue()==null||cmbAsignatura.getValue()==null||txtCalificacion.getText().isBlank()){lblResultado.setText("Seleccione estudiante, asignatura e ingrese la nota.");return;}double nota=Double.parseDouble(txtCalificacion.getText().trim());new NotaDAO().registrar(cmbEstudiante.getValue().getId(),cmbAsignatura.getValue().getId(),MenuProfesorController.usuarioActual.getId(),nota);lblResultado.setText("Calificación registrada correctamente.");limpiar();}catch(NumberFormatException e){lblResultado.setText("Ingrese una calificación numérica.");}catch(IllegalArgumentException|SecurityException e){lblResultado.setText(e.getMessage());}catch(SQLException e){if(e.getErrorCode()==1062)lblResultado.setText("Ya existe una nota para ese estudiante y asignatura.");else lblResultado.setText("No se pudo registrar la calificación.");}}
+    @FXML private void limpiar(){cmbEstudiante.getSelectionModel().clearSelection();cmbAsignatura.getSelectionModel().clearSelection();txtCalificacion.clear();}
+    @FXML private void volver(){navegar("profesor-menu-view.fxml","Menú profesor");}
+}
